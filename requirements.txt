@@ -1,0 +1,6 @@
+Flask>=3.1,<4
+Flask-WTF>=1.2,<2
+Flask-Limiter>=4,<5
+cryptography>=46,<48
+python-dotenv>=1,<2
+pytest>=8,<10

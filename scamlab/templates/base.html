@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ScamLab{% endblock %} · Think before you trust</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="site-header"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">S/</span> ScamLab</a>
+<nav aria-label="Main navigation">
+{% if g.user %}<a href="{{ url_for('challenges') }}">Challenges</a><a href="{{ url_for('history') }}">My progress</a><a href="{{ url_for('evidence') }}">My notes</a>
+{% if g.user.role == 'admin' %}<a href="{{ url_for('admin_challenges') }}">Admin studio</a>{% endif %}
+<form class="inline" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Sign out</button></form>
+{% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="button small" href="{{ url_for('register') }}">Create account</a>{% endif %}
+</nav></header>
+<main id="main">{% with messages = get_flashed_messages() %}{% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer><strong>Pause. Inspect. Verify.</strong><span>Fictional messages. Real critical thinking. · Classroom edition</span></footer>
+</body></html>
