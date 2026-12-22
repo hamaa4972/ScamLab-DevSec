@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scamlab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: scamlab
+  template:
+    metadata:
+      labels:
+        app: scamlab
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: scamlab
+          image: myapp:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: scamlab-env
+                  key: SECRET_KEY
+            - name: FERNET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: scamlab-env
+                  key: FERNET_KEY
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+              scheme: HTTPS
+              httpHeaders:
+                - name: Host
+                  value: localhost
+            initialDelaySeconds: 5
+            periodSeconds: 10
