@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!container.py
+!scamlab/
+!scamlab/**
+**/.env*
+**/.git
+**/.venv
+**/venv
+**/instance
+**/*.db
+**/*.sqlite*
+**/*.pyc
+**/__pycache__
+**/*.pem
+**/*.key
